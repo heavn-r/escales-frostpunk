@@ -1,0 +1,25 @@
+name: Relevé Steam
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "13,43 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: steam-releve
+  cancel-in-progress: false
+jobs:
+  actualiser:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Relever et chiffrer les succès
+        run: node .github/releve.mjs
+        env:
+          STEAM_PROFILE: ${{ secrets.STEAM_PROFILE }}
+          ESCALES_KEY: ${{ secrets.ESCALES_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
