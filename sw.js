@@ -1,4 +1,4 @@
-const name='escales-frostpunk-mobile-v1'
+const name='escales-frostpunk-mobile-v2'
 const url=new URL('./',self.location.href).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(name)
